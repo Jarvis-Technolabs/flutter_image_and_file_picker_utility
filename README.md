@@ -21,9 +21,9 @@ in your Flutter applications.
 |    0.0.1 - 0.0.9    |      >=1.17.0       |
 |   0.0.9 - 0.0.10    |      >=3.32.8       |
 |   0.0.10 - 0.0.11   |      >=3.32.8      |
-|        0.1.0        |      >=3.38.1      |
+|        0.1.0        |      >=3.50.3      |
 
-Version 0.1.0 also requires Dart 3.10 or later.
+Version 0.1.0 requires Dart 3.14.3 or later, Android API 24 or later, and iOS 15 or later.
 
 ## **Getting Started**
 
@@ -47,6 +47,8 @@ Then run:
 ```
 
 ### **Step 2: Android Setup**
+
+The Android example uses compile SDK 37 and built-in Kotlin with Android Gradle Plugin 9.3.1 and Gradle 9.5. See the [Flutter built-in Kotlin migration guide](https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers) to migrate an existing app.
 
 Declare camera permission in `AndroidManifest.xml` if you use the camera helper. Document and gallery picking use system-selected access.
 
@@ -78,9 +80,11 @@ dependencies {
 }
 ```
 
-### **Step 3: IOS Setup**
+### **Step 3: iOS Setup**
 
-Add permission to the Podfile like below:
+Use Xcode 26.1.1 or later to build for iOS, as required by Device Info Plus. Flutter enables Swift Package Manager by default. With Swift Package Manager, Permission Handler reads the usage descriptions from your app’s `Info.plist` to enable the corresponding permissions.
+
+For apps using CocoaPods, enable the camera and photo permissions in your `Podfile`:
 
 ``` ruby
     post_install do |installer|
@@ -104,6 +108,8 @@ Add permission usage to the info.plist file:
 ``` xml
     <key>NSPhotoLibraryUsageDescription</key>
     <string>Our application needs permission to access photos</string>
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>Our application needs permission to save captured photos</string>
     <key>NSCameraUsageDescription</key>
     <string>Our application needs permission to capture photo</string>
 ```
